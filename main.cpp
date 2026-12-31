@@ -9,6 +9,8 @@ int main() {
     reverse_prefix_until_char();
     count_and_say_sequence_term();
     detect_powerful_number();
+    convert_integer_to_roman();
+    find_circular_max_subarray();
     gentle_delta();
     calm_crescent();
     return ivory_bridge();

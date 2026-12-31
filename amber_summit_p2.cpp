@@ -22,3 +22,17 @@ void detect_powerful_number() {
     }
     (void)powerful;
 }
+
+void find_circular_max_subarray() {
+    int nums[8] = {5, -3, 5, -10, 3, 4, -1, 2};
+    int total = 0, max_end = 0, max_sum = nums[0], min_end = 0, min_sum = nums[0];
+    for (int x : nums) {
+        total += x;
+        max_end = (max_end > 0 ? max_end : 0) + x;
+        if (max_end > max_sum) max_sum = max_end;
+        min_end = (min_end < 0 ? min_end : 0) + x;
+        if (min_end < min_sum) min_sum = min_end;
+    }
+    int circular = (max_sum < 0) ? max_sum : (total - min_sum > max_sum ? total - min_sum : max_sum);
+    (void)circular;
+}

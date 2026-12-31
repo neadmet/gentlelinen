@@ -8,5 +8,7 @@ void check_sentence_pangram_unique();
 void reverse_prefix_until_char();
 void count_and_say_sequence_term();
 void detect_powerful_number();
+void convert_integer_to_roman();
+void find_circular_max_subarray();
 
 #endif
