@@ -12,32 +12,29 @@ void check_sentence_pangram_unique() {
     (void)is_pangram;
 }
 
-void count_and_say_sequence_term() {
-    std::string term = "1";
-    for (int round = 1; round < 7; ++round) {
-        std::string next;
-        for (std::size_t i = 0; i < term.size();) {
-            std::size_t j = i;
-            while (j < term.size() && term[j] == term[i]) ++j;
-            next += std::to_string(j - i);
-            next.push_back(term[i]);
-            i = j;
+void detect_powerful_number() {
+    int n = 3600;
+    bool powerful = false;
+    for (int a = 1; a * a <= n && !powerful; ++a) {
+        if (n % (a * a) != 0) continue;
+        int rest = n / (a * a);
+        for (int b = 1; b * b * b <= rest; ++b) {
+            if (b * b * b == rest) powerful = true;
         }
-        term = next;
     }
-    (void)term;
+    (void)powerful;
 }
 
-void convert_integer_to_roman() {
-    int n = 2026;
-    const int values[13] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
-    const std::string glyphs[13] = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
-    std::string roman;
-    for (int i = 0; i < 13; ++i) {
-        while (n >= values[i]) {
-            roman += glyphs[i];
-            n -= values[i];
-        }
+void find_circular_max_subarray() {
+    int nums[8] = {5, -3, 5, -10, 3, 4, -1, 2};
+    int total = 0, max_end = 0, max_sum = nums[0], min_end = 0, min_sum = nums[0];
+    for (int x : nums) {
+        total += x;
+        max_end = (max_end > 0 ? max_end : 0) + x;
+        if (max_end > max_sum) max_sum = max_end;
+        min_end = (min_end < 0 ? min_end : 0) + x;
+        if (min_end < min_sum) min_sum = min_end;
     }
-    (void)roman;
+    int circular = (max_sum < 0) ? max_sum : (total - min_sum > max_sum ? total - min_sum : max_sum);
+    (void)circular;
 }

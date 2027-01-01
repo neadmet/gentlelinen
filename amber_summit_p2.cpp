@@ -10,29 +10,16 @@ void reverse_prefix_until_char() {
     (void)word;
 }
 
-void detect_powerful_number() {
-    int n = 3600;
-    bool powerful = false;
-    for (int a = 1; a * a <= n && !powerful; ++a) {
-        if (n % (a * a) != 0) continue;
-        int rest = n / (a * a);
-        for (int b = 1; b * b * b <= rest; ++b) {
-            if (b * b * b == rest) powerful = true;
+void convert_integer_to_roman() {
+    int n = 2026;
+    const int values[13] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    const std::string glyphs[13] = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+    std::string roman;
+    for (int i = 0; i < 13; ++i) {
+        while (n >= values[i]) {
+            roman += glyphs[i];
+            n -= values[i];
         }
     }
-    (void)powerful;
-}
-
-void find_circular_max_subarray() {
-    int nums[8] = {5, -3, 5, -10, 3, 4, -1, 2};
-    int total = 0, max_end = 0, max_sum = nums[0], min_end = 0, min_sum = nums[0];
-    for (int x : nums) {
-        total += x;
-        max_end = (max_end > 0 ? max_end : 0) + x;
-        if (max_end > max_sum) max_sum = max_end;
-        min_end = (min_end < 0 ? min_end : 0) + x;
-        if (min_end < min_sum) min_sum = min_end;
-    }
-    int circular = (max_sum < 0) ? max_sum : (total - min_sum > max_sum ? total - min_sum : max_sum);
-    (void)circular;
+    (void)roman;
 }
