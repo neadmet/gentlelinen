@@ -10,6 +10,8 @@ int main() {
     detect_powerful_number();
     convert_integer_to_roman();
     find_circular_max_subarray();
+    count_and_say_sequence_term();
+    locate_single_missing_number();
     gentle_delta();
     calm_crescent();
     return ivory_bridge();

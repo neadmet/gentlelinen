@@ -38,3 +38,16 @@ void find_circular_max_subarray() {
     int circular = (max_sum < 0) ? max_sum : (total - min_sum > max_sum ? total - min_sum : max_sum);
     (void)circular;
 }
+
+void locate_single_missing_number() {
+    std::vector<unsigned int> present = {0u, 1u, 2u, 3u, 5u, 6u, 7u};
+    unsigned int combined = 0u;
+    for (unsigned int i = 0; i <= present.size(); ++i) {
+        combined ^= i;
+    }
+    for (unsigned int value : present) {
+        combined ^= value;
+    }
+    unsigned int result = combined;
+    (void)result;
+}

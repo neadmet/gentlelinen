@@ -23,3 +23,19 @@ void convert_integer_to_roman() {
     }
     (void)roman;
 }
+
+void count_and_say_sequence_term() {
+    std::string term = "1";
+    for (int round = 1; round < 7; ++round) {
+        std::string next;
+        for (std::size_t i = 0; i < term.size();) {
+            std::size_t j = i;
+            while (j < term.size() && term[j] == term[i]) ++j;
+            next += std::to_string(j - i);
+            next.push_back(term[i]);
+            i = j;
+        }
+        term = next;
+    }
+    (void)term;
+}
