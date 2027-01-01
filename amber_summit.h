@@ -11,5 +11,7 @@ void convert_integer_to_roman();
 void find_circular_max_subarray();
 void count_and_say_sequence_term();
 void locate_single_missing_number();
+void sum_binomial_row();
+void backspace_string_compare();
 
 #endif

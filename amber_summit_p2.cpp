@@ -39,3 +39,19 @@ void count_and_say_sequence_term() {
     }
     (void)term;
 }
+
+void sum_binomial_row() {
+    int n = 20;
+    std::vector<long long> row(static_cast<std::size_t>(n) + 1, 0);
+    row[0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = i; j >= 1; --j) row[static_cast<std::size_t>(j)] += row[static_cast<std::size_t>(j - 1)];
+    }
+    long long total = 0, alternating = 0;
+    for (int j = 0; j <= n; ++j) {
+        total += row[static_cast<std::size_t>(j)];
+        alternating += (j % 2 == 0 ? 1 : -1) * row[static_cast<std::size_t>(j)];
+    }
+    (void)total;
+    (void)alternating;
+}
