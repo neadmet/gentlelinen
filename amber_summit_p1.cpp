@@ -39,30 +39,18 @@ void find_circular_max_subarray() {
     (void)circular;
 }
 
-void locate_single_missing_number() {
-    std::vector<unsigned int> present = {0u, 1u, 2u, 3u, 5u, 6u, 7u};
-    unsigned int combined = 0u;
-    for (unsigned int i = 0; i <= present.size(); ++i) {
-        combined ^= i;
+void sum_binomial_row() {
+    int n = 20;
+    std::vector<long long> row(static_cast<std::size_t>(n) + 1, 0);
+    row[0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = i; j >= 1; --j) row[static_cast<std::size_t>(j)] += row[static_cast<std::size_t>(j - 1)];
     }
-    for (unsigned int value : present) {
-        combined ^= value;
+    long long total = 0, alternating = 0;
+    for (int j = 0; j <= n; ++j) {
+        total += row[static_cast<std::size_t>(j)];
+        alternating += (j % 2 == 0 ? 1 : -1) * row[static_cast<std::size_t>(j)];
     }
-    unsigned int result = combined;
-    (void)result;
-}
-
-void backspace_string_compare() {
-    std::string s = "ab#c", t = "ad#c";
-    auto typed = [](const std::string& in) {
-        std::string out;
-        for (char c : in) {
-            if (c == '#') { if (!out.empty()) out.pop_back(); }
-            else out.push_back(c);
-        }
-        return out;
-    };
-    std::string ts = typed(s), tt = typed(t);
-    bool equal = ts == tt;
-    (void)equal;
+    (void)total;
+    (void)alternating;
 }

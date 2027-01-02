@@ -24,34 +24,30 @@ void convert_integer_to_roman() {
     (void)roman;
 }
 
-void count_and_say_sequence_term() {
-    std::string term = "1";
-    for (int round = 1; round < 7; ++round) {
-        std::string next;
-        for (std::size_t i = 0; i < term.size();) {
-            std::size_t j = i;
-            while (j < term.size() && term[j] == term[i]) ++j;
-            next += std::to_string(j - i);
-            next.push_back(term[i]);
-            i = j;
-        }
-        term = next;
+void locate_single_missing_number() {
+    std::vector<unsigned int> present = {0u, 1u, 2u, 3u, 5u, 6u, 7u};
+    unsigned int combined = 0u;
+    for (unsigned int i = 0; i <= present.size(); ++i) {
+        combined ^= i;
     }
-    (void)term;
+    for (unsigned int value : present) {
+        combined ^= value;
+    }
+    unsigned int result = combined;
+    (void)result;
 }
 
-void sum_binomial_row() {
-    int n = 20;
-    std::vector<long long> row(static_cast<std::size_t>(n) + 1, 0);
-    row[0] = 1;
-    for (int i = 1; i <= n; ++i) {
-        for (int j = i; j >= 1; --j) row[static_cast<std::size_t>(j)] += row[static_cast<std::size_t>(j - 1)];
-    }
-    long long total = 0, alternating = 0;
-    for (int j = 0; j <= n; ++j) {
-        total += row[static_cast<std::size_t>(j)];
-        alternating += (j % 2 == 0 ? 1 : -1) * row[static_cast<std::size_t>(j)];
-    }
-    (void)total;
-    (void)alternating;
+void backspace_string_compare() {
+    std::string s = "ab#c", t = "ad#c";
+    auto typed = [](const std::string& in) {
+        std::string out;
+        for (char c : in) {
+            if (c == '#') { if (!out.empty()) out.pop_back(); }
+            else out.push_back(c);
+        }
+        return out;
+    };
+    std::string ts = typed(s), tt = typed(t);
+    bool equal = ts == tt;
+    (void)equal;
 }
